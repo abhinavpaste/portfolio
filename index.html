@@ -1,1213 +1,561 @@
 <!doctype html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Abhinav's Portfolio</title>
-  </head>
-  <body>
+</head>
+
+<body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    
 
-    HOW TO RUN 
-
-
-    How to create and run your React program from scratch
-You need to create a React project, put the code into App.js and index.js, and run it in your browser.
-Step 1: Install Node.js
-If you haven't installed Node.js:
-1. Go to nodejs.org.
-2. Download the LTS version.
-3. Install it using the default options.
-4. Open Command Prompt (CMD) and check the installation:
-node -v
-npm -v
-
-
-If both commands display version numbers, continue.
-Step 2: Create a React project
-Open CMD and run these commands one at a time:
-npm create vite@latest student-counter -- --template react
-
-
-If it asks for permission to install a package, type y and press Enter.
-
-Then run:
-cd student-counter
-npm install
-
-
-This creates a folder named student-counter containing your React project.
-Step 3: Open the project in VS Code
-Run this command in the same CMD window:
-code .
-
-
-If it doesn't work, open VS Code manually and select File → Open Folder → student-counter.
-
-In the left Explorer panel, open the src folder. You will see files similar to these:
-student-counter
-
-node_modules
-
-src
-
-App.jsx — main program
-
-main.jsx — starts React
-
-index.css
-
-
-package.json
-
-
-
-Important: Vite uses App.jsx and main.jsx by default. These serve the same purposes as the App.js and index.js shown in your screenshot.
-Step 4: Write the code in src/App.jsx
-Open App.jsx, delete its existing contents, and paste this code.
-
-import React from "react";
-
-const percentages = [
-  92, 88, 85, 79, 67, 54, 91, 73, 60, 45,
-  86, 62, 58, 95, 70, 84.5, 49, 77, 81, 65,
-  38, 89, 72, 60.5, 85, 56, 68, 74, 90, 63
-];
-
-function App() {
-  const distinction = percentages.filter(p => p >= 85).length;
-  const firstClass = percentages.filter(p => p >= 60 && p < 85).length;
-
-  const getClass = p => {
-    if (p >= 85) return "Distinction";
-    if (p >= 60) return "First Class";
-    return "Below 60%";
-  };
-
-  <!-- return (
-    <div>
-      <h2>Scholarship Analysis</h2>
-      <p>Total Students: {percentages.length}</p>
-      <h3>Distinction: {distinction}</h3>
-      <h3>First Class: {firstClass}</h3>
-
-      <table border="1" cellPadding="6">
-        <thead>
-          <tr>
-            <th>Student No.</th>
-            <th>Percentage</th>
-            <th>Category</th>
-          </tr>
-        </thead>
-        <tbody>
-          {percentages.map((p, i) => (
-            <tr key={i}>
-              <td>{i + 1}</td>
-              <td>{p}%</td>
-              <td>{getClass(p)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-} -->
-
-export default App;
-
-
-
-Save the file using Ctrl + S.
-Step 5: Check src/main.jsx
-Vite already creates this file. Make sure it contains:
-
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
-
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <!-- <App /> -->
-);
-
-
-
-Save it using Ctrl + S.
-Step 6: Run the program
-Go back to CMD. Make sure you are inside the student-counter folder, then run:
-npm run dev
-
-
-You should see a local URL similar to:
-
-http://localhost:5173/
-
-Open that URL in Chrome.
-Step 7: Expected output
-The page will display the scholarship analysis, counts, and a table containing all 30 students.
-
-For the percentages in the program:
-- Total students: 30
-- Distinction: 10
-- First Class: 13
-- Below 60%: 7
-These counts add up to 30.
-Remember these three things
-File or command	Purpose
-App.jsx	Contains your application and counting logic
-main.jsx	Renders the React application
-npm run dev	Starts the development server
-
-You only need to run npm run dev again when starting the project in a new terminal session. Keep that terminal open while using the application.
-
-
-==================
-
-<!-- Program 2: React Text Area Form
-Follow the same steps as Program 1. You will create a React project, write the code in App.jsx, and run it in the browser.
-Step 1: Create the React project
-Open CMD and run:
-npm create vite@latest textarea-app -- --template react
-cd textarea-app
-npm install
-
-
-Step 2: Open in VS Code
-code .
-
-
-Open src/App.jsx, delete the existing code, and paste the following.
-Step 3: Write the code in src/App.jsx
-
-import React, { useState } from "react";
-
-function App() {
-  const [text, setText] = useState("");
-
-  const handleChange = (event) => {
-    setText(event.target.value);
-  };
-
-  return (
-    <div style={{ padding: "20px" }}>
-      <h2>React Form with Text Area</h2>
-
-      <form>
-        <label>Enter your text:</label>
-        <br />
-
-        <textarea
-          rows="6"
-          cols="50"
-          value={text}
-          onChange={handleChange}
-          placeholder="Type something here..."
-        />
-      </form>
-
-      <h3>Updated value:</h3>
-      <p>{text}</p>
-    </div>
-  );
-}
-
-export default App;
-
-
-
-Save using Ctrl + S.
-Step 4: Check src/main.jsx
-Replace its contents with:
-
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
-
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <App />
-);
-
- -->
-
-Save the file.
-Step 5: Run the program
-In the VS Code terminal, run:
-npm run dev
-
-
-Open the URL displayed in the terminal, usually http://localhost:5173/.
-Step 6: Expected output
-React Form with Text Area
-Enter your text:
-
-
-Updated value:
-
-Easy way to remember the code
-- useState("") — stores the text.
-- handleChange — updates the text when you type.
-- value={text} — connects the textarea to the state.
-- onChange={handleChange} — detects typing.
-- {text} — displays the updated text on the screen.
-Result: The application accepts text in a textarea and immediately displays the updated value below it using React state.
-
-
-====================
-
-
-<!-- Program 3: Input Validation using React useEffect
-Follow the same process as Programs 1 and 2. This program checks a username every time the user types and displays validation feedback.
-Step 1: Create the React project
-Open CMD and run:
-npm create vite@latest validation-app -- --template react
-cd validation-app
-npm install
-
-
-Step 2: Open the project in VS Code
-code .
-
-
-Open src/App.jsx, delete the existing code, and paste the following.
-Step 3: Write the code in src/App.jsx
-
-import React, { useState, useEffect } from "react";
-
-function App() {
-  const [username, setUsername] = useState("");
-  const [message, setMessage] = useState("Please enter a username");
-  const [isValid, setIsValid] = useState(false);
-
-  useEffect(() => {
-    if (username === "") {
-      setMessage("Please enter a username");
-      setIsValid(false);
-    } else if (username.length < 5) {
-      setMessage("Username must be at least 5 characters long");
-      setIsValid(false);
-    } else if (!/^[A-Za-z0-9_]+$/.test(username)) {
-      setMessage("Only letters, digits and underscore allowed");
-      setIsValid(false);
-    } else {
-      setMessage("Valid username");
-      setIsValid(true);
+    <!--
+p1:
+#include <stdio.h>
+#include <stdlib.h>
+#include <omp.h>
+
+int main() {
+    int n=2000;
+    double **a, *x, *r;
+    double s,e;
+
+    a=malloc(n*sizeof(double*));
+    for(int i=0;i<n;i++)
+        a[i]=malloc(n*sizeof(double));
+
+    x=malloc(n*sizeof(double));
+    r=malloc(n*sizeof(double));
+
+    // Initialize
+    for(int i=0;i<n;i++) {
+        x[i]=1;
+        for(int j=0;j<n;j++)
+            a[i][j]=1;
     }
-  }, [username]);
 
-  return (
-    <div style={{ padding: "20px", fontFamily: "Arial" }}>
-      <h2>Input Validation using useEffect</h2>
+    // Sequential
+    s=omp_get_wtime();
 
-      <input
-        type="text"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        placeholder="Enter username"
-        style={{ padding: "8px", width: "250px" }}
-      />
+    for(int i=0;i<n;i++) {
+        double sum=0;
+        for(int j=0;j<n;j++)
+            sum+=a[i][j]*x[j];
+        r[i]=sum;
+    }
 
-      <p style={{ color: isValid ? "green" : "red" }}>
-        {message}
-      </p>
-    </div>
-  );
+    e=omp_get_wtime();
+    printf("Sequential Time: %lf\n",e-s);
+
+    // Parallel
+    s=omp_get_wtime();
+
+    #pragma omp parallel for schedule(static)
+    for(int i=0;i<n;i++) {
+        double sum=0;
+        for(int j=0;j<n;j++)
+            sum+=a[i][j]*x[j];
+        r[i]=sum;
+    }
+
+    e=omp_get_wtime();
+    printf("Parallel Time: %lf\n",e-s);
+
+    // Display first 10 results
+    for(int i=0;i<10;i++)
+        printf("%.2f ",r[i]);
+
+    for(int i=0;i<n;i++)
+        free(a[i]);
+
+    free(a);
+    free(x);
+    free(r);
+
+    return 0;
 }
 
-export default App;
+
+p2
 
 
 
-Save the file using Ctrl + S.
-Step 4: Check src/main.jsx
-Replace its contents with:
+#include <stdio.h>
+#include <omp.h>
 
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
+int main() {
+    int c[]={500,1000,750}, g[]={1500,2000};
+    int gr[]={100,250,300,150}, s[]={50,80,40};
+    int seq=0, par=0;
+    double a,b,t1,t2;
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <App />
-);
+    // Sequential
+    a=omp_get_wtime();
+    for(int i=0;i<3;i++) seq+=c[i];
+    for(int i=0;i<2;i++) seq+=g[i];
+    for(int i=0;i<4;i++) seq+=gr[i];
+    for(int i=0;i<3;i++) seq+=s[i];
+    b=omp_get_wtime();
+    t1=b-a;
 
+    // Parallel
+    a=omp_get_wtime();
 
+    #pragma omp parallel sections reduction(+:par)
+    {
+        #pragma omp section
+        for(int i=0;i<3;i++) par+=c[i];
 
-Save the file.
-Step 5: Run the program
-Open the VS Code terminal and run:
-npm run dev
+        #pragma omp section
+        for(int i=0;i<2;i++) par+=g[i];
 
+        #pragma omp section
+        for(int i=0;i<4;i++) par+=gr[i];
 
-Open the URL shown in the terminal, usually http://localhost:5173/.
-Step 6: Expected output
-Input Validation using useEffect
+        #pragma omp section
+        for(int i=0;i<3;i++) par+=s[i];
+    }
 
-Please enter a username
+    b=omp_get_wtime();
+    t2=b-a;
 
-Easy way to remember
-- useState — stores username, message and validity.
-- useEffect — validates whenever username changes.
-- if-else — checks empty input, length and characters.
-- setMessage() — displays the validation message.
-- setIsValid() — controls green or red text.
-- [username] — runs the effect whenever the username changes.
-Result: The React application validates the username immediately as the user types. A valid username must contain at least five characters, using only letters, digits and underscores.
- -->
+    printf("Sequential: %d, Time: %lf\n",seq,t1);
+    printf("Parallel: %d, Time: %lf\n",par,t2);
+    printf("Speedup: %lf\n",t1/t2);
 
- ==================
-
-<!-- 
- Program 4: Dependency Injection using Spring
-This is a Java + Spring program, unlike Programs 1–3, which used React. You will create a Maven project in VS Code or IntelliJ, add the Spring dependency, create the Java classes, and run MainApp.java.
-Step 1: Create a Maven project
-The easiest option is to use Spring Initializr.
-
-Select:
-- Project: Maven
-- Language: Java
-- Spring Boot: choose a stable version compatible with your installed Java
-- Group: com.example
-- Artifact: dependency-injection
-- Packaging: Jar
-- Java: your installed Java version
-Add the Spring Context dependency if available, or create the Maven project and use the pom.xml below.
-
-Generate and extract the project ZIP, then open the extracted folder in VS Code.
-Step 2: Create the files
-Inside your project, create this structure:
-dependency-injection
-
-pom.xml
-
-src/main/java/com/mittd/
-
-MessageService.java
-
-EmailService.java
-
-SmsService.java
-
-NotificationClient.java
-
-AppConfig.java
-
-MainApp.java
+    return 0;
+}
 
 
-
-Use the same package name, com.mittd, in every Java file.
-Step 3: Write pom.xml
-Replace its contents with:
-
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-
-    <groupId>com.mittd</groupId>
-    <artifactId>dependency-injection</artifactId>
-    <version>1.0</version>
-
-    <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-    </properties>
-
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-context</artifactId>
-            <version>6.1.14</version>
-        </dependency>
-    </dependencies>
-</project>
+p3:
 
 
+#include <stdio.h>
+#include <omp.h>
 
-Step 4: Create MessageService.java
-This is the interface that both email and SMS services implement.
+int main() {
+    long n = 100000000;
+    double step = 1.0/n, sum = 0, x, start, end;
 
-package com.mittd;
+    start = omp_get_wtime();
 
-public interface MessageService {
-    void sendMessage(String to, String message);
+    #pragma omp parallel for private(x) reduction(+:sum)
+    for(int i=0; i<n; i++) {
+        x = (i+0.5)*step;
+        sum += 4.0/(1.0+x*x);
+    }
+
+    end = omp_get_wtime();
+
+    printf("PI = %.15f\n", step*sum);
+    printf("Time = %f\n", end-start);
+
+    return 0;
 }
 
 
 
-Step 5: Create EmailService.java
+#include <stdio.h>
+#include <omp.h>
 
-package com.mittd;
+int main() {
+    long n = 100000000;
+    double step = 1.0/n, sum = 0, start, end;
 
-import org.springframework.stereotype.Component;
+    start = omp_get_wtime();
 
-@Component("emailService")
-public class EmailService implements MessageService {
-    public void sendMessage(String to, String message) {
-        System.out.println("Email sent to " + to + ": " + message);
+    #pragma omp parallel
+    {
+        double x, local = 0;
+
+        #pragma omp for
+        for(int i=0; i<n; i++) {
+            x = (i+0.5)*step;
+            local += 4.0/(1.0+x*x);
+        }
+
+        #pragma omp atomic
+        sum += local;
     }
+
+    end = omp_get_wtime();
+
+    printf("PI = %.15f\n", step*sum);
+    printf("Time = %f\n", end-start);
+
+    return 0;
 }
 
 
+p4:
 
-Step 6: Create SmsService.java
 
-package com.mittd;
+#include <stdio.h>
+#include <omp.h>
 
-import org.springframework.stereotype.Component;
+int main() {
+    int n, a[100];
 
-@Component("smsService")
-public class SmsService implements MessageService {
-    public void sendMessage(String to, String message) {
-        System.out.println("SMS sent to " + to + ": " + message);
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+
+    a[0] = 0;
+    a[1] = 1;
+
+    omp_set_num_threads(2);
+
+    #pragma omp parallel
+    {
+        #pragma omp single
+        {
+            printf("Generating: Thread %d\n", omp_get_thread_num());
+
+            for(int i=2; i<n; i++)
+                a[i] = a[i-1] + a[i-2];
+        }
+
+        #pragma omp single
+        {
+            printf("Printing: Thread %d\n", omp_get_thread_num());
+
+            for(int i=0; i<n; i++)
+                printf("%d ", a[i]);
+        }
     }
+
+    return 0;
 }
 
 
+#include <stdio.h>
+#include <omp.h>
 
-Step 7: Create NotificationClient.java
-This class receives its dependency through constructor injection.
+int main() {
+    int a[20], ready=2, n=20;
+    a[0]=0;
+    a[1]=1;
 
-package com.mittd;
+    #pragma omp parallel sections num_threads(2) shared(a,ready)
+    {
+        // Thread 1: Generate
+        #pragma omp section
+        {
+            for(int i=2; i<n; i++) {
+                a[i]=a[i-1]+a[i-2];
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
+                #pragma omp atomic write
+                ready=i+1;
+            }
+        }
 
-@Component
-public class NotificationClient {
-    private final MessageService messageService;
+        // Thread 2: Print
+        #pragma omp section
+        {
+            for(int i=0; i<n;) {
+                int r;
 
-    @Autowired
-    public NotificationClient(
-        @Qualifier("emailService") MessageService messageService) {
-        this.messageService = messageService;
+                #pragma omp atomic read
+                r=ready;
+
+                if(i<r)
+                    printf("%d ",a[i++]);
+            }
+        }
     }
 
-    public void notifyUser(String to, String message) {
-        messageService.sendMessage(to, message);
-    }
+    return 0;
 }
 
 
+p5:
 
-Step 8: Create AppConfig.java
-This tells Spring where to find the components.
+#include <stdio.h>
+#include <stdlib.h>
+#include <omp.h>
 
-package com.mittd;
+int main() {
+    int n;
+    scanf("%d",&n);
 
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.Configuration;
+    float a[n], max;
+    double s,e,t1,t2;
 
-@Configuration
-@ComponentScan("com.mittd")
-public class AppConfig {
+    #pragma omp parallel for
+    for(int i=0;i<n;i++)
+        a[i]=(rand()%1000)/100.0;
+
+    for(int i=0;i<n;i++)
+        printf("%.2f ",a[i]);
+
+    max=a[0];
+    s=omp_get_wtime();
+
+    #pragma omp parallel for
+    for(int i=1;i<n;i++) {
+        #pragma omp critical
+        {
+            if(a[i]>max)
+                max=a[i];
+        }
+    }
+
+    e=omp_get_wtime();
+    t1=e-s;
+
+    max=a[0];
+    s=omp_get_wtime();
+
+    #pragma omp parallel for reduction(max:max)
+    for(int i=1;i<n;i++)
+        if(a[i]>max)
+            max=a[i];
+
+    e=omp_get_wtime();
+    t2=e-s;
+
+    printf("\nMaximum CGPA = %.2f",max);
+    printf("\nCritical Time = %lf",t1);
+    printf("\nReduction Time = %lf",t2);
+    printf("\nDifference = %lf\n",t1-t2);
+
+    return 0;
 }
 
 
+p6:
 
-Step 9: Create MainApp.java
-This is the main program.
+#include <stdio.h>
+#include <stdlib.h>
+#include <omp.h>
 
-package com.mittd;
+int main() {
+    int n;
+    scanf("%d",&n);
 
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+    int a[n][n], b[n][n], c[n][n];
+    double s,e;
 
-public class MainApp {
-    public static void main(String[] args) {
-        AnnotationConfigApplicationContext context =
-            new AnnotationConfigApplicationContext(AppConfig.class);
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++) {
+            a[i][j]=rand()%10;
+            b[i][j]=rand()%10;
+        }
 
-        NotificationClient client =
-            context.getBean(NotificationClient.class);
+    // Sequential
+    s=omp_get_wtime();
 
-        client.notifyUser("student@example.com",
-                          "Dependency Injection works!");
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++) {
+            c[i][j]=0;
+            for(int k=0;k<n;k++)
+                c[i][j]+=a[i][k]*b[k][j];
+        }
 
-        context.close();
-    }
+    e=omp_get_wtime();
+    printf("Sequential time: %lf\n",e-s);
+
+    // Parallel
+    s=omp_get_wtime();
+
+    #pragma omp parallel for collapse(2) schedule(guided,3)
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++) {
+            c[i][j]=0;
+            for(int k=0;k<n;k++) {
+                #pragma omp atomic
+                c[i][j]+=a[i][k]*b[k][j];
+            }
+        }
+
+    e=omp_get_wtime();
+    printf("Parallel time: %lf\n",e-s);
+
+    return 0;
 }
 
 
+p7:
 
-Step 10: Run the program
-First, ensure Java and Maven are installed. Open the VS Code terminal in the project root, where pom.xml is located.
+#include <stdio.h>
+#include <stdlib.h>
+#include <mpi.h>
 
-Check Java:
-java -version
+int main(int argc, char *argv[]) {
+    int rank, n, sum, total=0;
 
+    MPI_Init(&argc,&argv);
 
-Then run the program using Maven:
-mvn compile
+    MPI_Comm_rank(MPI_COMM_WORLD,&rank);
+    MPI_Comm_size(MPI_COMM_WORLD,&n);
 
+    srand(rank);
+    sum=rand()%100;
 
-If compilation succeeds, run:
-mvn org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass="com.mittd.MainApp"
+    printf("Robot %d picked %d mangoes\n",rank,sum);
 
+    MPI_Reduce(&sum,&total,1,MPI_INT,MPI_SUM,0,MPI_COMM_WORLD);
 
-If mvn is not recognized, install Maven or use the Maven wrapper if your project has one.
-Expected output
-Email sent to student@example.com: Dependency Injection works!
+    if(rank==0)
+        printf("Total mangoes picked by %d robots = %d\n",n,total);
 
-
-Step 11: Understand dependency injection
-- MessageService — common interface.
-- EmailService and SmsService — implementations of the interface.
-- @Component — registers a class as a Spring-managed bean.
-- @Autowired — enables constructor-based dependency injection.
-- @Qualifier("emailService") — selects the email implementation.
-- @ComponentScan — discovers components.
-- MainApp — starts Spring and retrieves the client.
-Exam memory tip: Interface → Implementations → Inject dependency → Configure Spring → Run main.
-
-The screenshot's mock-testing example can be implemented separately after the main application runs. -->
- 
-
-
-
-======================
-
-<!-- Program 4: Dependency Injection using Spring
-This is a Java + Spring program, unlike Programs 1–3, which used React. You will create a Maven project in VS Code or IntelliJ, add the Spring dependency, create the Java classes, and run MainApp.java.
-Step 1: Create a Maven project
-The easiest option is to use Spring Initializr.
-
-Select:
-- Project: Maven
-- Language: Java
-- Spring Boot: choose a stable version compatible with your installed Java
-- Group: com.example
-- Artifact: dependency-injection
-- Packaging: Jar
-- Java: your installed Java version
-Add the Spring Context dependency if available, or create the Maven project and use the pom.xml below.
-
-Generate and extract the project ZIP, then open the extracted folder in VS Code.
-Step 2: Create the files
-Inside your project, create this structure:
-dependency-injection
-
-pom.xml
-
-src/main/java/com/mittd/
-
-MessageService.java
-
-EmailService.java
-
-SmsService.java
-
-NotificationClient.java
-
-AppConfig.java
-
-MainApp.java
-
-
-
-Use the same package name, com.mittd, in every Java file.
-Step 3: Write pom.xml
-Replace its contents with:
-
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-
-    <groupId>com.mittd</groupId>
-    <artifactId>dependency-injection</artifactId>
-    <version>1.0</version>
-
-    <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-    </properties>
-
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-context</artifactId>
-            <version>6.1.14</version>
-        </dependency>
-    </dependencies>
-</project>
-
-
-
-Step 4: Create MessageService.java
-This is the interface that both email and SMS services implement.
-
-package com.mittd;
-
-public interface MessageService {
-    void sendMessage(String to, String message);
+    MPI_Finalize();
+    return 0;
 }
 
 
+p8:
 
-Step 5: Create EmailService.java
 
-package com.mittd;
+#include <stdio.h>
+#include <stdlib.h>
+#include <mpi.h>
 
-import org.springframework.stereotype.Component;
+int main(int argc, char *argv[]) {
+    int rank, size;
+    float sendbuf[100], recvbuf;
 
-@Component("emailService")
-public class EmailService implements MessageService {
-    public void sendMessage(String to, String message) {
-        System.out.println("Email sent to " + to + ": " + message);
+    MPI_Init(&argc,&argv);
+
+    MPI_Comm_rank(MPI_COMM_WORLD,&rank);
+    MPI_Comm_size(MPI_COMM_WORLD,&size);
+
+    if(rank==0) {
+        for(int i=0;i<size;i++)
+            sendbuf[i]=(float)(rand()%1000)/10;
+
+        printf("Before Scatter: ");
+        for(int i=0;i<size;i++)
+            printf("%.1f ",sendbuf[i]);
+        printf("\n");
     }
+
+    MPI_Scatter(sendbuf,1,MPI_FLOAT,
+                &recvbuf,1,MPI_FLOAT,
+                0,MPI_COMM_WORLD);
+
+    printf("Rank %d received: %.1f\n",rank,recvbuf);
+
+    MPI_Finalize();
+    return 0;
 }
 
 
+p9:
 
-Step 6: Create SmsService.java
 
-package com.mittd;
 
-import org.springframework.stereotype.Component;
+#include <stdio.h>
+#include <mpi.h>
 
-@Component("smsService")
-public class SmsService implements MessageService {
-    public void sendMessage(String to, String message) {
-        System.out.println("SMS sent to " + to + ": " + message);
+#define SIZE 16
+
+int main(int argc, char *argv[]) {
+    int rank, n, nbr[4], in[4]={-1,-1,-1,-1};
+    int out, tag=1;
+    int dims[2]={4,4}, periods[2]={0,0}, coords[2];
+    MPI_Comm cart;
+    MPI_Request req[8];
+
+    MPI_Init(&argc,&argv);
+    MPI_Comm_size(MPI_COMM_WORLD,&n);
+
+    if(n==SIZE) {
+        MPI_Cart_create(MPI_COMM_WORLD,2,dims,periods,0,&cart);
+        MPI_Comm_rank(cart,&rank);
+        MPI_Cart_coords(cart,rank,2,coords);
+
+        MPI_Cart_shift(cart,0,1,&nbr[0],&nbr[1]);
+        MPI_Cart_shift(cart,1,1,&nbr[2],&nbr[3]);
+
+        out=rank;
+
+        for(int i=0;i<4;i++) {
+            MPI_Irecv(&in[i],1,MPI_INT,nbr[i],tag,cart,&req[i]);
+            MPI_Isend(&out,1,MPI_INT,nbr[i],tag,cart,&req[i+4]);
+        }
+
+        MPI_Waitall(8,req,MPI_STATUSES_IGNORE);
+
+        printf("Rank %d: UP=%d DOWN=%d LEFT=%d RIGHT=%d\n",
+               rank,in[0],in[1],in[2],in[3]);
+
+        MPI_Comm_free(&cart);
     }
+
+    MPI_Finalize();
+    return 0;
 }
 
 
+p10:
 
-Step 7: Create NotificationClient.java
-This class receives its dependency through constructor injection.
+#include <stdio.h>
+#include <time.h>
+#include <mpi.h>
 
-package com.mittd;
+int main(int argc, char *argv[])
+{
+    int rank, n, next, prev, msg;
+    MPI_Status s;
+    MPI_Request req[2];
+    double st, et;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
+    MPI_Init(&argc, &argv);
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &n);
 
-@Component
-public class NotificationClient {
-    private final MessageService messageService;
+    next = (rank + 1) % n;
+    prev = (rank - 1 + n) % n;
 
-    @Autowired
-    public NotificationClient(
-        @Qualifier("emailService") MessageService messageService) {
-        this.messageService = messageService;
+    st = MPI_Wtime();
+
+    if (rank % 2 == 0) {
+        MPI_Send(&rank, 1, MPI_INT, next, 0, MPI_COMM_WORLD);
+        MPI_Recv(&msg, 1, MPI_INT, prev, 0, MPI_COMM_WORLD, &s);
+    }
+    else {
+        MPI_Recv(&msg, 1, MPI_INT, prev, 0, MPI_COMM_WORLD, &s);
+        MPI_Send(&rank, 1, MPI_INT, next, 0, MPI_COMM_WORLD);
     }
 
-    public void notifyUser(String to, String message) {
-        messageService.sendMessage(to, message);
-    }
+    MPI_Barrier(MPI_COMM_WORLD);
+    et = MPI_Wtime();
+
+    if (rank == 0)
+        printf("Blocking time: %lf\n", et - st);
+
+    st = MPI_Wtime();
+
+    MPI_Irecv(&msg, 1, MPI_INT, prev, 0, MPI_COMM_WORLD, &req[0]);
+    MPI_Isend(&rank, 1, MPI_INT, next, 0, MPI_COMM_WORLD, &req[1]);
+
+    MPI_Waitall(2, req, MPI_STATUSES_IGNORE);
+    MPI_Barrier(MPI_COMM_WORLD);
+
+    et = MPI_Wtime();
+
+    if (rank == 0)
+        printf("Non-blocking time: %lf\n", et - st);
+
+    MPI_Finalize();
+    return 0;
 }
 
 
+how to run :
+1 - 6
+gcc -fopenmp p.c -o p
+./p
 
-Step 8: Create AppConfig.java
-This tells Spring where to find the components.
+7-10
+mpicc p.c -o p
+mpirun -np 4 ./p
 
-package com.mittd;
+-->
 
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.Configuration;
-
-@Configuration
-@ComponentScan("com.mittd")
-public class AppConfig {
-}
-
-
-
-Step 9: Create MainApp.java
-This is the main program.
-
-package com.mittd;
-
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-
-public class MainApp {
-    public static void main(String[] args) {
-        AnnotationConfigApplicationContext context =
-            new AnnotationConfigApplicationContext(AppConfig.class);
-
-        NotificationClient client =
-            context.getBean(NotificationClient.class);
-
-        client.notifyUser("student@example.com",
-                          "Dependency Injection works!");
-
-        context.close();
-    }
-}
-
-
-
-Step 10: Run the program
-First, ensure Java and Maven are installed. Open the VS Code terminal in the project root, where pom.xml is located.
-
-Check Java:
-java -version
-
-
-Then run the program using Maven:
-mvn compile
-
-
-If compilation succeeds, run:
-mvn org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass="com.mittd.MainApp"
-
-
-If mvn is not recognized, install Maven or use the Maven wrapper if your project has one.
-Expected output
-Email sent to student@example.com: Dependency Injection works!
-
-
-Step 11: Understand dependency injection
-- MessageService — common interface.
-- EmailService and SmsService — implementations of the interface.
-- @Component — registers a class as a Spring-managed bean.
-- @Autowired — enables constructor-based dependency injection.
-- @Qualifier("emailService") — selects the email implementation.
-- @ComponentScan — discovers components.
-- MainApp — starts Spring and retrieves the client.
-Exam memory tip: Interface → Implementations → Inject dependency → Configure Spring → Run main.
-
-The screenshot's mock-testing example can be implemented separately after the main application runs. -->
-
-===================
-
-<!-- Program 5: Bean Configuration and Management using Spring
-This is a Java Spring program that demonstrates bean lifecycle, singleton and prototype scopes, and dependency injection.
-
-Follow the same process as Program 4. Create a Maven project, add the Spring dependency, and create the Java files inside the com.mittd.beans package.
-Step 1: Create the project
-Use Spring Initializr or create a Maven project with the spring-context dependency.
-
-Use this folder structure:
-src/main/java/com/mittd/beans/
-    Engine.java
-    Car.java
-    Ticket.java
-    BeanConfig.java
-    MainApp.java
-
-
-Use the same pom.xml from Program 4.
-Step 2: Create Engine.java
-package com.mittd.beans;
-
-public class Engine {
-    private final String type;
-
-    public Engine(String type) {
-        this.type = type;
-        System.out.println("Engine bean created: " + type);
-    }
-
-    public String getType() {
-        return type;
-    }
-}
-
-
-Step 3: Create Car.java
-package com.mittd.beans;
-
-public class Car {
-    private final Engine engine;
-    private String model;
-
-    public Car(Engine engine) {
-        this.engine = engine;
-        System.out.println("Car constructor: Engine injected");
-    }
-
-    public void setModel(String model) {
-        this.model = model;
-    }
-
-    public void init() {
-        System.out.println("Car initialized, model = " + model);
-    }
-
-    public void drive() {
-        System.out.println(model + " is running with "
-                + engine.getType() + " engine");
-    }
-
-    public void cleanup() {
-        System.out.println("Car cleanup: bean is being destroyed");
-    }
-}
-
-
-Step 4: Create Ticket.java
-package com.mittd.beans;
-
-public class Ticket {
-    private static int counter = 0;
-    private final int id;
-
-    public Ticket() {
-        id = ++counter;
-        System.out.println("Ticket bean created, id = " + id);
-    }
-
-    public int getId() {
-        return id;
-    }
-}
-
-
-Step 5: Create BeanConfig.java
-This is the most important file. It defines the beans and their scopes.
-package com.mittd.beans;
-
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Scope;
-
-@Configuration
-public class BeanConfig {
-
-    @Bean
-    public Engine engine() {
-        return new Engine("Petrol");
-    }
-
-    @Bean(initMethod = "init", destroyMethod = "cleanup")
-    @Scope("singleton")
-    public Car car() {
-        Car car = new Car(engine());
-        car.setModel("Honda City");
-        return car;
-    }
-
-    @Bean
-    @Scope("prototype")
-    public Ticket ticket() {
-        return new Ticket();
-    }
-}
-
-
-Step 6: Create MainApp.java
-package com.mittd.beans;
-
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-
-public class MainApp {
-    public static void main(String[] args) {
-
-        AnnotationConfigApplicationContext context =
-                new AnnotationConfigApplicationContext(BeanConfig.class);
-
-        Car c1 = context.getBean(Car.class);
-        Car c2 = context.getBean(Car.class);
-
-        c1.drive();
-        System.out.println("Singleton: " + (c1 == c2));
-
-        Ticket t1 = context.getBean(Ticket.class);
-        Ticket t2 = context.getBean(Ticket.class);
-
-        System.out.println("Prototype: " + (t1 == t2));
-
-        context.close();
-    }
-}
-
-
-Step 7: Run the program
-Open the terminal in the project root folder, where pom.xml is located.
-mvn compile
-
-
-Then run:
-mvn org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass="com.mittd.beans.MainApp"
-
-
-Step 8: Expected output
-Engine bean created: Petrol
-Car constructor: Engine injected
-Car initialized, model = Honda City
-Honda City is running with Petrol engine
-Singleton: true
-Ticket bean created, id = 1
-Ticket bean created, id = 2
-Prototype: false
-Car cleanup: bean is being destroyed
-
-
-Easy way to remember for exams
-Concept	Code to remember
-Bean creation	@Bean
-Configuration	@Configuration
-Dependency injection	new Car(engine())
-Singleton scope	@Scope("singleton")
-Prototype scope	@Scope("prototype")
-Initialization	initMethod = "init"
-Destruction	destroyMethod = "cleanup"
-Close container	context.close()
-
-Result: The program demonstrates constructor dependency injection, singleton beans (one shared object), prototype beans (a new object per request), and the bean initialization and destruction lifecycle. -->
-
-=============================
-
-  <!-- Program 6: Book Management System using Spring Boot and Thymeleaf
-This program creates a web application to view, add, and delete books. Unlike Program 4 and 5, this uses Spring Boot, a controller, and HTML templates.
-Step 1: Create the project
-Open Spring Initializr and select:
-- Project: Maven
-- Language: Java
-- Packaging: Jar
-- Dependencies:
-  - Spring Web
-  - Thymeleaf
-Generate the ZIP, extract it, and open the folder in VS Code.
-Step 2: Create the folder structure
-Inside src/main, create these files and folders:
-src/main
-
-java/com/nmit/bookapp
-
-BookApplication.java
-
-Main class
-
-WebConfig.java
-
-Configuration
-
-model/Book.java
-controller/BookController.java
-
-resources/templates
-
-books.html
-add-book.html
-
-
-
-The package names in the code must match the folder structure.
-Step 3: Create Book.java
-Location: model/Book.java
-package com.nmit.bookapp.model;
-
-public class Book {
-    private int id;
-    private String title;
-    private String author;
-
-    public Book() {}
-
-    public Book(int id, String title, String author) {
-        this.id = id;
-        this.title = title;
-        this.author = author;
-    }
-
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
-
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-
-    public String getAuthor() { return author; }
-    public void setAuthor(String author) { this.author = author; }
-}
-
-
-Step 4: Create BookController.java
-Location: controller/BookController.java
-package com.nmit.bookapp.controller;
-
-import com.nmit.bookapp.model.Book;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-import java.util.ArrayList;
-import java.util.List;
-
-@Controller
-@RequestMapping("/books")
-public class BookController {
-
-    private List<Book> books = new ArrayList<>();
-    private int nextId = 1;
-
-    public BookController() {
-        books.add(new Book(nextId++, "Clean Code", "Robert C. Martin"));
-        books.add(new Book(nextId++, "Effective Java", "Joshua Bloch"));
-    }
-
-    @GetMapping
-    public String listBooks(Model model) {
-        model.addAttribute("books", books);
-        return "books";
-    }
-
-    @GetMapping("/add")
-    public String showForm(Model model) {
-        model.addAttribute("book", new Book());
-        return "add-book";
-    }
-
-    @PostMapping("/add")
-    public String addBook(@ModelAttribute Book book) {
-        book.setId(nextId++);
-        books.add(book);
-        return "redirect:/books";
-    }
-
-    @GetMapping("/delete/{id}")
-    public String deleteBook(@PathVariable int id) {
-        books.removeIf(book -> book.getId() == id);
-        return "redirect:/books";
-    }
-}
-
-
-Step 5: Create books.html
-Location: src/main/resources/templates/books.html
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <title>Book List</title>
-</head>
-<body>
-    <h2>Book List</h2>
-
-    <a th:href="@{/books/add}">Add New Book</a>
-
-    <table border="1" cellpadding="6">
-        <tr>
-            <th>ID</th>
-            <th>Title</th>
-            <th>Author</th>
-            <th>Action</th>
-        </tr>
-
-        <tr th:each="book : ${books}">
-            <td th:text="${book.id}"></td>
-            <td th:text="${book.title}"></td>
-            <td th:text="${book.author}"></td>
-            <td>
-                <a th:href="@{/books/delete/{id}(id=${book.id})}">
-                    Delete
-                </a>
-            </td>
-        </tr>
-    </table>
 </body>
-</html>
 
-
-Step 6: Create add-book.html
-Location: src/main/resources/templates/add-book.html
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <title>Add Book</title>
-</head>
-<body>
-    <h2>Add a New Book</h2>
-
-    <form th:action="@{/books/add}" th:object="${book}" method="post">
-        Title: <input type="text" th:field="*{title}" required>
-        <br><br>
-
-        Author: <input type="text" th:field="*{author}" required>
-        <br><br>
-
-        <button type="submit">Save Book</button>
-    </form>
-
-    <br>
-    <a th:href="@{/books}">Back to Book List</a>
-</body>
-</html>
-
-
-Step 7: Create WebConfig.java
-Location: src/main/java/com/nmit/bookapp/WebConfig.java
-package com.nmit.bookapp;
-
-import org.springframework.context.annotation.Configuration;
-import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-
-@Configuration
-public class WebConfig implements WebMvcConfigurer {
-
-    @Override
-    public void addViewControllers(ViewControllerRegistry registry) {
-        registry.addRedirectViewController("/", "/books");
-    }
-}
-
-
-Step 8: Create BookApplication.java
-Location: src/main/java/com/nmit/bookapp/BookApplication.java
-package com.nmit.bookapp;
-
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-@SpringBootApplication
-public class BookApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(BookApplication.class, args);
-    }
-}
-
-
-Step 9: Check pom.xml
-Make sure your dependencies include Spring Web and Thymeleaf. If you created the project using Spring Initializr with both dependencies selected, they should already be present.
-<dependencies>
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-web</artifactId>
-    </dependency>
-
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-thymeleaf</artifactId>
-    </dependency>
-</dependencies>
-
-
-Keep the Spring Boot parent and version generated by Spring Initializr.
-Step 10: Run the program
-Open the terminal in VS Code at the project root, where pom.xml is located.
-
-On Windows, run:
-mvn spring-boot:run
-
-
-Wait until Spring Boot starts successfully. Then open:
-
-http://localhost:8080/books
-Step 11: Expected output
-Book List
-Example of the application page
-
-Add New Book
-ID	Title	Author
-1	Clean Code	Robert C. Martin
-2	Effective Java	Joshua Bloch
-
-Each row also has a Delete link.
-
-You can add a book using Add New Book, submit its title and author, and return to the updated list. The Delete link removes a book.
-Easy way to remember for exams
-File	Purpose
-Book.java	Stores book details
-BookController.java	Handles list, add and delete requests
-books.html	Displays the book list
-add-book.html	Form to add a book
-WebConfig.java	Redirects / to /books
-BookApplication.java	Starts Spring Boot
-
-Result: The Spring Boot application manages books through a web interface using Spring MVC and Thymeleaf. The book list is stored in memory, so entries reset when the application restarts. -->
-</body>
 </html>
